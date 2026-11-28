@@ -21,8 +21,28 @@ void InitLogger(config::Config& conf) {
   // 构建 Sink 列表
   std::vector<logger::LogSink::LogSinkPtr> log_sinks;
   if (conf.GetInt("logger", "file_sink", 1)) {
-    std::string log_path = conf.GetString("logger", "log_path", "../Log");
-    log_sinks.emplace_back(std::make_shared<logger::FileSink>(log_path));
+    // 兼容两种键名：优先 log_path，其次旧的 path
+    std::string log_path =
+        conf.GetString("logger", "log_path", conf.GetString("logger", "path", "../Log"));
+    logger::FileSinkOptions options;
+    int max_size_mb = conf.GetInt("logger", "max_size_mb", 1024);
+    if (max_size_mb > 0) {
+      options.max_size = static_cast<uint64_t>(max_size_mb) * 1024 * 1024;
+    }
+    int rotate_minutes = conf.GetInt("logger", "rotate_minutes", 60);
+    if (rotate_minutes > 0) {
+      options.rotate_interval = std::chrono::minutes(rotate_minutes);
+    }
+    int max_history_hours = conf.GetInt("logger", "max_history_hours", 24 * 7);
+    if (max_history_hours > 0) {
+      options.max_history = std::chrono::hours(max_history_hours);
+    }
+    int total_size_mb = conf.GetInt("logger", "total_size_mb", 32 * 1024);
+    if (total_size_mb > 0) {
+      options.total_size_cap = static_cast<uint64_t>(total_size_mb) * 1024 * 1024;
+    }
+    options.clean_history_on_start = conf.GetInt("logger", "clean_history_on_start", 1) != 0;
+    log_sinks.emplace_back(std::make_shared<logger::FileSink>(log_path, options));
   }
   if (conf.GetInt("logger", "std_sink", 1)) {
     log_sinks.emplace_back(std::make_shared<logger::StdoutSink>());
