@@ -11,7 +11,7 @@
  *
  * @code
  *   DRY_ASSERT(IsLoopInThisThread(),
- *              "must be called in EventLoop thread, current=%d, expected=%d",
+ *              "must be called in EventLoop thread, current={}, expected={}",
  *              dry::GetThreadId(), m_thread_id);
  * @endcode
  */
@@ -28,7 +28,7 @@
 
 /// @brief 带日志的断言宏，失败时先打 LOG_ERROR 再 abort
 /// @param expr 断言表达式
-/// @param fmt  printf 风格的格式化字符串（描述断言失败的上下文）
+/// @param fmt  {} 风格（fmt::format）的格式化字符串（描述断言失败的上下文）
 /// @param ...  格式化参数
 #define DRY_ASSERT(expr, fmt, ...)                                 \
   do {                                                             \

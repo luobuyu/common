@@ -23,7 +23,7 @@ void InitLogger(config::Config& conf) {
   if (conf.GetInt("logger", "file_sink", 1)) {
     // 兼容两种键名：优先 log_path，其次旧的 path
     std::string log_path =
-        conf.GetString("logger", "log_path", conf.GetString("logger", "path", "../Log"));
+        conf.GetString("logger", "log_path", conf.GetString("logger", "path", "./log"));
     logger::FileSinkOptions options;
     int max_size_mb = conf.GetInt("logger", "max_size_mb", 1024);
     if (max_size_mb > 0) {

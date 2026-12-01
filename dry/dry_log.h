@@ -43,7 +43,7 @@ void InitLogger(config::Config& conf);
  * @param type 日志器类型，默认异步
  */
 void InitLogger(const std::string& module_name, int level = 2,
-                const std::string& log_path = "../Log", bool enable_stdout = true,
+                const std::string& log_path = "./log", bool enable_stdout = true,
                 logger::LogManager::LoggerType type = logger::LogManager::LoggerType::Async);
 
 /// 向后兼容的函数名

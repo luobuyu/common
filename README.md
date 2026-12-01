@@ -76,14 +76,14 @@ double prob = dry::Random::rand();           // [0, 1)
 #include "config/config.h"
 
 dry::config::Config conf;
-conf.initConfig("./config.ini");
+conf.InitConfig("./config.ini");
 
 // 带默认值获取
-std::string log_path = conf.getString("logger", "log_path", "../log");
-int log_level = conf.getInt("logger", "log_level", 2);
+std::string log_path = conf.GetString("logger", "log_path", "./log");
+int log_level = conf.GetInt("logger", "log_level", 2);
 
 // 判断配置项是否存在
-if (conf.exist("logger", "log_format")) {
+if (conf.Exist("logger", "log_format")) {
     // ...
 }
 ```
@@ -214,17 +214,17 @@ std::cout << "port=" << port << ", file=" << input_file << std::endl;
 
 // 方式一：从配置文件初始化
 dry::config::Config conf;
-conf.initConfig("config.ini");
-dry::initLogger(conf);
+conf.InitConfig("config.ini");
+dry::InitLogger(conf);
 
 // 方式二：手动指定参数
-dry::initLogger("my_module", dry::logger::LogLevel::INFO, "../log", true);
+dry::InitLogger("my_module", dry::logger::LogLevel::INFO, "../log", true);
 
-// 打日志（printf 风格）
-LOG_DEBUG("user_id=%d, name=%s", uid, name.c_str());
-LOG_INFO("server started on port %d", port);
-LOG_WARN("retry count exceeded: %d", retry);
-LOG_ERROR("connect failed, ret=%d", ret);
+// 打日志（{} 风格，fmt::format）
+LOG_DEBUG("user_id={}, name={}", uid, name);
+LOG_INFO("server started on port {}", port);
+LOG_WARN("retry count exceeded: {}", retry);
+LOG_ERROR("connect failed, ret={}", ret);
 ```
 
 ---
@@ -235,8 +235,8 @@ LOG_ERROR("connect failed, ret=%d", ret);
 
 ```ini
 [logger]
-# 日志文件存放路径
-log_path = ../log
+# 日志文件存放路径（相对启动目录，默认 ./log）
+log_path = ./log
 
 # 是否开启文件输出（1=开启，0=关闭）
 file_sink = 1
